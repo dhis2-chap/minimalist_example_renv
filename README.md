@@ -36,13 +36,15 @@ Rscript main.R predict --model output/model.rds --historic_data input/trainData.
 After installing chap-core, run:
 
 ```bash
-chap evaluate --model-name /path/to/temp_r_model --dataset-csv your_data.csv --report-filename report.pdf
+chap eval --model-name /path/to/temp_r_model --dataset-csv your_data.csv --output-file eval.nc --plot
 ```
 
-Or with a built-in dataset:
+This writes the evaluation results to `eval.nc` and a plot to `eval.html`.
+
+Or with an example dataset from chap-core (monthly data for a few provinces in Laos):
 
 ```bash
-chap evaluate --model-name /path/to/temp_r_model --dataset-name ISIMIP_dengue_harmonized --dataset-country brazil --report-filename report.pdf
+chap eval --model-name /path/to/temp_r_model --dataset-csv https://raw.githubusercontent.com/dhis2-chap/chap-core/master/example_data/laos_subset.csv --output-file eval.nc --plot
 ```
 
 ## Project structure
